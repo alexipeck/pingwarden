@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pingwarden</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/uPlot.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <span>Pingwarden</span>
+  </div>
+  <div id="live" class="live" aria-live="polite">
+    <span id="pill" class="pill unknown"><span class="dot" aria-hidden="true"></span><span id="pill-text">Connecting…</span></span>
+    <span id="since" class="muted"></span>
+  </div>
+  <button id="theme" class="ghost" type="button" title="Theme">Auto</button>
+</header>
+
+<main>
+  <section class="controls" aria-label="Display period">
+    <div class="presets" id="presets" role="group">
+      <button data-range="900000">15m</button>
+      <button data-range="3600000">1h</button>
+      <button data-range="21600000">6h</button>
+      <button data-range="86400000">24h</button>
+      <button data-range="604800000">7d</button>
+      <button data-range="2592000000">30d</button>
+      <button data-range="7776000000">90d</button>
+      <button data-range="31536000000">1y</button>
+    </div>
+    <form class="custom" id="custom">
+      <label>From <input type="datetime-local" id="from" required></label>
+      <label>To <input type="datetime-local" id="to" required></label>
+      <button type="submit">Apply</button>
+    </form>
+    <span class="muted hint" id="range-label"></span>
+  </section>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile hero">
+      <div class="label">Internet uptime</div>
+      <div class="value" id="s-uptime">–</div>
+      <div class="sub" id="s-uptime-sub"></div>
+    </div>
+    <div class="tile"><div class="label">IPv4 uptime</div><div class="value" id="s-v4">–</div></div>
+    <div class="tile"><div class="label">IPv6 uptime</div><div class="value" id="s-v6">–</div></div>
+    <div class="tile"><div class="label">Downtime</div><div class="value" id="s-down">–</div><div class="sub" id="s-outages"></div></div>
+    <div class="tile"><div class="label">Longest outage</div><div class="value" id="s-longest">–</div></div>
+    <div class="tile"><div class="label">Not monitored</div><div class="value" id="s-unknown">–</div><div class="sub">Excluded from uptime</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Connectivity</h2>
+      <div class="legend" aria-label="Status legend">
+        <span><i class="sw up"></i>Up</span>
+        <span><i class="sw degraded"></i>Partial loss</span>
+        <span><i class="sw down"></i>Down</span>
+        <span><i class="sw unknown"></i>Not monitored</span>
+      </div>
+    </div>
+    <div id="c-status" class="chart"></div>
+    <div class="card-head">
+      <h2>Latency <span class="muted">(ms, average per interval)</span></h2>
+      <div class="legend" id="series-legend"></div>
+    </div>
+    <div id="c-rtt" class="chart"></div>
+    <div class="card-head"><h2>Packet loss <span class="muted">(%)</span></h2></div>
+    <div id="c-loss" class="chart"></div>
+    <p class="muted hint">Drag across a chart to zoom into that period.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Targets</h2><span class="muted" id="method"></span></div>
+    <div class="table-wrap">
+      <table id="targets">
+        <thead><tr><th>Target</th><th>Address</th><th class="num">Now</th><th class="num">Avg</th><th class="num">Min</th><th class="num">Max</th><th class="num">Loss</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Outages</h2><a id="csv" class="ghost-link" href="#" download>Export CSV</a></div>
+    <div class="table-wrap">
+      <table id="outages">
+        <thead><tr><th>Started</th><th>Ended</th><th class="num">Duration</th><th>Notes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="muted" id="footer"></footer>
+<div id="tip" class="tip" hidden></div>
+<script src="vendor/uPlot.iife.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

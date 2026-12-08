@@ -1,0 +1,20 @@
+# Enforced in CI (cargo deny check licenses). Pingwarden is offered under
+# MIT OR Apache-2.0, so every crate compiled into the binary must carry a
+# permissive licence. Copyleft licences (GPL, LGPL, MPL, ...) are absent on
+# purpose and fail the build.
+[graph]
+targets = ["x86_64-unknown-linux-musl"]
+exclude-dev = true
+
+[licenses]
+# Only licences in use today; add other permissive ones (BSD-2/3-Clause,
+# ISC, BSL-1.0) if a new dependency needs them.
+allow = ["MIT", "Apache-2.0", "Zlib", "Unicode-3.0", "0BSD", "Unlicense"]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

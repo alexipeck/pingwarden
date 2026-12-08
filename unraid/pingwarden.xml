@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Pingwarden</Name>
+  <Repository>ghcr.io/alexipeck/pingwarden:latest</Repository>
+  <Registry>https://github.com/alexipeck/pingwarden/pkgs/container/pingwarden</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/alexipeck/pingwarden/issues</Support>
+  <Project>https://github.com/alexipeck/pingwarden</Project>
+  <Overview>Pingwarden tracks the uptime of your internet connection. It probes a set of public DNS resolvers (Cloudflare, Google and Quad9 by default, over IPv4 and IPv6) at an interval you choose - as often as every second - and records every outage, plus latency and packet loss per target.[br][br]
+The web UI shows your uptime percentage, outage history and latency/packet-loss graphs for any period you pick (15 minutes to a year, or a custom range). Time when the server or container was off counts as "not monitored": it is excluded from uptime instead of being counted as downtime.[br][br]
+Everything is bundled in the image, so the UI keeps working while your internet is down. No accounts, no telemetry.</Overview>
+  <Changes>### 2026.12.08
+- Initial release</Changes>
+  <Category>Network:Management Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:7717]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/alexipeck/pingwarden/main/unraid/pingwarden.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/alexipeck/pingwarden/main/unraid/pingwarden.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI Port" Target="7717" Default="7717" Mode="tcp" Description="Port the web UI is served on. Change the value to any free port on your server." Type="Port" Display="always" Required="true" Mask="false">7717</Config>
+  <Config Name="Check Interval" Target="CHECK_INTERVAL" Default="5" Mode="" Description="Seconds between checks (1 to 3600). Every check probes all targets at once. Shorter intervals catch brief drops but store more data." Type="Variable" Display="always" Required="true" Mask="false">5</Config>
+  <Config Name="IPv4 Targets" Target="TARGETS_IPV4" Default="1.1.1.1,8.8.8.8,9.9.9.9" Mode="" Description="Comma-separated IPv4 addresses to probe. Optional labels: Name=address, e.g. Cloudflare=1.1.1.1. IP addresses only (no hostnames). Leave empty to disable IPv4." Type="Variable" Display="always" Required="false" Mask="false">1.1.1.1,8.8.8.8,9.9.9.9</Config>
+  <Config Name="IPv6 Targets" Target="TARGETS_IPV6" Default="2606:4700:4700::1111,2001:4860:4860::8888,2620:fe::fe" Mode="" Description="Comma-separated IPv6 addresses to probe. Unraid's default bridge network usually has no IPv6. If so, these targets are skipped (shown as no route) and do not count as an outage. To monitor IPv6, use Host or a custom network with IPv6 enabled. Leave empty to disable IPv6." Type="Variable" Display="always" Required="false" Mask="false">2606:4700:4700::1111,2001:4860:4860::8888,2620:fe::fe</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/pingwarden" Mode="rw" Description="Holds the history database." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/pingwarden</Config>
+  <Config Name="Check Method" Target="CHECK_METHOD" Default="icmp|dns" Mode="" Description="icmp: ping each target (default). dns: send a DNS query to each target on UDP port 53. Use dns if your network blocks or deprioritises ping." Type="Variable" Display="advanced" Required="true" Mask="false">icmp</Config>
+  <Config Name="Check Timeout" Target="CHECK_TIMEOUT" Default="2" Mode="" Description="Seconds to wait for each reply before counting it as lost. Limited to 90% of the check interval." Type="Variable" Display="advanced" Required="false" Mask="false">2</Config>
+  <Config Name="Online Threshold" Target="UP_THRESHOLD" Default="1" Mode="" Description="How many targets must respond for the connection to count as online. With the default of 1, the connection is down only when every target fails." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Raw Data Retention (days)" Target="RAW_RETENTION_DAYS" Default="7" Mode="" Description="Days to keep every individual check, used for zoomed-in graphs. Older data is kept as 1-minute summaries. With 6 targets, raw data takes about 12 MB per day at a 1 s interval, or 2.5 MB per day at 5 s." Type="Variable" Display="advanced" Required="false" Mask="false">7</Config>
+  <Config Name="History Retention (days)" Target="HISTORY_RETENTION_DAYS" Default="0" Mode="" Description="Days to keep the 1-minute summaries and the outage log. 0 keeps them forever (about 9 MB per month with 6 targets)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns the files in appdata. 99 is Unraid's nobody user." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns the files in appdata. 100 is Unraid's users group." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Log Level" Target="LOG_LEVEL" Default="info|debug|warn|error" Mode="" Description="How much detail to write to the container log." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+</Container>
