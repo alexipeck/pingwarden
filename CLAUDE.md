@@ -22,7 +22,7 @@ Internet-outage tracker, shipped as a Docker container for Unraid (goal: Communi
 - `src/main.rs`: privileged setup, then drops to PUID:PGID (99:100).
 - `unraid/pingwarden.xml` and `unraid/pingwarden.png`: the CA template and icon.
 - `deploy/`: `deploy.sh [user@host]` (test, build, ship and install: the normal path), `make-kit.sh` (builds the binary and packages `dist/pingwarden-deploy-<ver>.tar.gz`) and `install-on-unraid.sh` (runs on the NAS: wraps the binary in the image, installs the template, runs `rebuild_container`, cleans up).
-- `.github/workflows/docker.yml`: fmt, clippy, test and cargo-deny, then a static musl `cargo build --release` and an amd64 `scratch` image pushed to GHCR. This is untested because the repo isn't on GitHub yet.
+- `.github/workflows/docker.yml`: fmt, clippy, test and cargo-deny, then a static musl `cargo build --release` and an amd64 `scratch` image pushed to GHCR.
 
 ## Commands
 ```bash
@@ -34,12 +34,15 @@ DATA_DIR=/tmp/pw PUID=0 cargo run --release            # http://localhost:7717
 deploy/deploy.sh                                        # build here, install on an Unraid host (default root@nas)
 ```
 
-## Status (2026-12-08)
+## Status (2026-12-09)
 - Everything builds and the tests, clippy and cargo-deny all pass. The container was verified in Docker: unprivileged and raw ICMP, the DNS method, privilege drop, stop/start counted as unknown, a 6 s firewall outage measured exactly, healthcheck, and gzip. It runs on the owner's Unraid server (template-managed, Auto Start on).
 - The owner's deployment details and private notes are in `CLAUDE.local.md` (gitignored). Keep host names, IPs and other personal details out of tracked files: this repo is public.
-- Images are published to GHCR as `ghcr.io/alexipeck/pingwarden` by CI on `v*` tags.
+- **Public** at https://github.com/alexipeck/pingwarden. CI publishes `ghcr.io/alexipeck/pingwarden` (public; it inherits the repo's visibility): `edge` from `main`, and `X.Y.Z`, `X.Y` and `latest` from `v*` tags. `v0.1.0` was released 2026-12-09 and CI passed first time.
+- To release: bump `version` in `Cargo.toml`, add a `<Changes>` entry in `unraid/pingwarden.xml`, commit, then `git tag -a vX.Y.Z && git push origin vX.Y.Z`.
 
 ## Next steps
-1. Tag `v0.1.0` so CI publishes to GHCR, then make the package public.
-2. Point the owner's NAS template at `ghcr.io/alexipeck/pingwarden:latest` so Unraid's update check works.
-3. Open an Unraid forum support thread, put its URL in `<Support>`, then submit to CA.
+1. ~~Publish v0.1.0 to GHCR~~ (done 2026-12-09).
+2. Owner: open an Unraid forum support thread (Docker Containers section); put its URL in `<Support>` and in the README's Support section.
+3. Owner: submit the repo to Community Applications.
+4. Add a UI screenshot to the README.
+5. Bump the GitHub Actions to releases that run on Node 24 (CI warns that Node 20 is deprecated).
