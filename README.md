@@ -8,6 +8,11 @@
 
 Pingwarden is a small self-hosted monitor for your internet connection. It probes a few public DNS resolvers at a fixed interval and records every outage, plus latency and packet loss for each target. A built-in web UI shows your uptime, an outage log and graphs for any period. It is built for Unraid but runs anywhere Docker does.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <img alt="Pingwarden's web UI: uptime tiles, a connectivity timeline with one 30-second outage and a period that was not monitored, latency and packet-loss charts, per-target statistics and the outage log" src="docs/screenshot-light.png">
+</picture>
+
 - **Catches short drops.** Check as often as every second, or as rarely as once an hour.
 - **Honest uptime.** If the server or container was off, that time is shown as *not monitored* and left out of the uptime figure. It is never counted as downtime.
 - **Works while the internet is down.** The UI and its charting library are inside the image; nothing loads from a CDN.
