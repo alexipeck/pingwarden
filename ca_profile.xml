@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>Pingwarden: a small, self-hosted monitor for your internet connection. It records every outage, plus latency and packet loss to public DNS resolvers, and shows them in a built-in web UI. Support and bug reports: GitHub issues.</Profile>
+  <Icon>https://raw.githubusercontent.com/alexipeck/pingwarden/main/unraid/pingwarden.png</Icon>
+  <WebPage>https://github.com/alexipeck/pingwarden</WebPage>
+</CommunityApplications>
