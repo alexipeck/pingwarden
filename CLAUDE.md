@@ -44,5 +44,5 @@ deploy/deploy.sh                                        # build here, install on
 1. ~~Publish v0.1.0 to GHCR~~ (done 2026-12-09).
 2. Owner: open an Unraid forum support thread (Docker Containers section); put its URL in `<Support>` and in the README's Support section.
 3. Owner: submit the repo to Community Applications.
-4. ~~Add a UI screenshot to the README~~ (done 2026-12-11: `docs/screenshot-{light,dark}.png`, captured from a live instance with headless Chrome).
+4. ~~Add a UI screenshot to the README~~ (done 2026-12-11: `docs/screenshot.png`, dark theme, captured from a live instance with headless Chrome).
 5. Bump the GitHub Actions to releases that run on Node 24 (CI warns that Node 20 is deprecated).
